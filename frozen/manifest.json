@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "python": "3.13",
   "functions": {
     "recovery_reliability_benchmark.across_days._check_days_compatible": {
