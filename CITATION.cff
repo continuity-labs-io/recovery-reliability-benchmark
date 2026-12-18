@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24485992
     description: Version DOI for v0.3.0.
+  - type: doi
+    value: 10.5281/zenodo.25399595
+    description: Version DOI for v0.3.1.
 date-released: 2026-12-18
 repository-code: https://github.com/continuity-labs-io/recovery-reliability-benchmark
 license: Apache-2.0

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- Zenodo v0.3.1 DOI recorded (10.5281/zenodo.25399595).
+
 ## [0.3.1] - 2026-12-18
 
 Scope of this release: documentation only. docs/pass_rule.md becomes plan version 3, published before any site registration: the host lab registers its artifact-removal method, the settings and the blind time of each electrode, and the artifact blank has a starting value of 0.020 s. How blind time is measured and the final blank are left open, to be settled with the first host lab. The frozen layer is unchanged from 0.3.0.
