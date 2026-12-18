@@ -44,6 +44,8 @@ Terms as this repository uses them, grouped from the physical experiment up to t
 
 **Artifact blank (`artifact_blank_s`).** Duration immediately after load end (`[0, artifact_blank_s)`, default 0.003 s) in which spikes are excluded from every recovery measure so stimulation artifact reported as spikes is not counted; `bin_edges_s` starts at or after `artifact_blank_s`. SPEC "Measures computed by the benchmark"; `analysis.AnalysisParams.artifact_blank_s`; `measures.trial_latencies`.
 
+**Blind time.** The period after the last pulse of a load in which a site's artifact-removal method cannot report a spike on an electrode. It differs by electrode and grows with pulse amplitude. The benchmark does not compute it; the site reports it, and `artifact_blank_s` is set at least as long (docs/pass_rule.md, section 5).
+
 **Inter-stimulus interval.** Onset-to-onset time between consecutive stimuli. `min_inter_stimulus_s` in the conformance report is the smallest one in the dataset.
 
 **Baseline.** The pre-load level of the response variable (for example firing rate) that recovery is measured against; on the spikes path, pooled across trials over `[onset - pre_stim_window_s, onset)` (`analysis.AnalysisParams.pre_stim_window_s`, 1.0 s default; `measures.pre_counts`, `measures.baseline_hz`).

@@ -485,11 +485,16 @@ def test_pass_rule_doc() -> None:
     for phrase in (
         "Plan version 1",
         "Plan version 2",
+        "Plan version 3",
         "at least 0.70",
         "at least 0.50",
         "`analysis.json`",
         "spike sorter",
         "`rrb-across-days`",
+        "blind time",
+        "starting value is 0.020 s",
+        "**Open item.**",
+        "Wagenaar and Potter 2002",
     ):
         assert phrase in text
     for row in ("| 6 | 6 |", "| 7 | 7 |", "| 8 | 8 |", "| 9 | 8 |"):
@@ -505,6 +510,12 @@ def test_pass_rule_doc() -> None:
 
     readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert readme_text.count("docs/pass_rule.md") >= 2
+
+    spec_text = (ROOT / "SPEC.md").read_text(encoding="utf-8")
+    assert "blind time" in spec_text
+
+    glossary_text = (ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
+    assert "**Blind time.**" in glossary_text
 
 
 def test_across_days_docs() -> None:

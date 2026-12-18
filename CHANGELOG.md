@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- docs/pass_rule.md is now plan version 3, published before any site was registered: the site plan registers the artifact-removal method with its settings and the blind time of each electrode; `artifact_blank_s` has a starting value of 0.020 s and covers the longest blind time on any electrode whose units are scored; blind times and any blind time longer than the blank are reported. How blind time is measured and the final blank are an open item, settled with the first host lab. SPEC and GLOSSARY say that the 0.003 s default is for spike times without stimulation artifact. No threshold, count rule, measure or frozen code changed. Plan versions 1 and 2 stay on record in v0.2.1 and v0.3.0.
 - Zenodo v0.3.0 DOI recorded (10.5281/zenodo.24485992).
 
 ## [0.3.0] - 2026-11-23

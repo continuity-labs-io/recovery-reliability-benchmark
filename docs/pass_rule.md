@@ -1,20 +1,28 @@
 # Replication Plan and Pass Rule
 
-**Plan version 2.** Published in release v0.3.0 of the Recovery Reliability Benchmark, before any site was registered and before any stimulated recording was made. Results are published whether the gates pass or fail.
+**Plan version 3.** Published in release v0.3.1 of the Recovery Reliability Benchmark, before any site was registered and before any stimulated recording was made. Results are published whether the gates pass or fail.
 
-Plan version 1 was published in release v0.2.1 and stays on record there. Changes in version 2, made 2026-11-23:
+Plan version 1 was published in release v0.2.1. Plan version 2 was published in release v0.3.0. Both stay on record there.
+
+Changes in version 3, made 2026-12-18:
+
+- The site plan in section 5 registers the artifact-removal method with its settings, and the blind time of each electrode.
+- The artifact blank in section 5 has a starting value of 0.020 s. The final value is an open item, settled with the first host lab at site registration.
+- Two items were added to the reporting list in section 7.
+
+Changes in version 2, made 2026-11-23:
 
 - Four settings were added to the site plan in section 5.
 - One item was added to the reporting list in section 7.
 - The across-day comparison is released and frozen in v0.3.0. Sections 1 and 3 name it, and section 3 says which correlation gate 3 uses when there are two loads.
 
-No threshold, count rule or measure changed.
+No threshold, count rule or measure changed in version 2 or version 3. No frozen function or constant changed in version 3.
 
 This is the plan for one study. It is not part of the benchmark. The benchmark reports a reliability number, its interval and its null for any dataset and sets no bar. This plan sets a bar for the first stimulated recordings, in advance, so the bar cannot move after the results are seen. Another group may set a different bar for a different use.
 
 ## 1. What is fixed
 
-- **Code.** Recovery Reliability Benchmark v0.3.0, SPEC v1.1. The functions and constants that score R and S are unchanged from v0.2.0. Version 0.3.0 adds the across-day comparison that scores D. A change to frozen code before scoring means a new version of this plan.
+- **Code.** Recovery Reliability Benchmark v0.3.1, SPEC v1.1. The frozen functions and constants are unchanged from v0.3.0. The functions and constants that score R and S are unchanged from v0.2.0. Version 0.3.0 added the across-day comparison that scores D. A change to frozen code before scoring means a new version of this plan.
 - **Primary measure.** `t_half_excess`. `excess_per_trial` and the reference row `baseline_hz` are reported and are not part of the pass rule.
 - **Recording.** One preparation, one continuous session, two loads as two conditions, 40 stimuli per condition (20 at minimum), stimulus onsets at least 4 s apart plus the load duration, and 1 s of recording before the first stimulus.
 - **Preparation.** One culture on one chip. Preparations are what gets counted. Units on one chip are not independent samples.
@@ -63,8 +71,12 @@ These settings depend on the host lab and its instrument. They are added to this
 - Whether spike times and stimulus times are made public.
 - The preparation type and the spacing between stimulus onsets.
 - The pulse polarity. It comes from the screening run.
-- The spike sorter, its version and settings, how stimulation artifact is removed before sorting, and how units are matched across days.
-- The analysis parameters, as written in `analysis.json`, with the fingerprint. One artifact blank, `artifact_blank_s`, is used for both loads and both days. It is at least as long as the longest period after a stimulus in which the sorter loses spikes at the higher load, read from the screening run.
+- The spike sorter, its version and settings, and how units are matched across days.
+- How stimulation artifact is removed before sorting: the method, the software and its version, and every setting. For SALPA (Wagenaar and Potter 2002) the settings are the half-width of the fit, the rule that marks a sample as saturated, and the hold after the last saturated sample.
+- The blind time of each recorded electrode at the higher load, read from the screening run. The blind time of an electrode is the period after the last pulse of a load in which the artifact-removal method cannot report a spike on that electrode. The site plan lists every electrode that is left out because its blind time is too long. Units on a listed electrode are declared in `preparation.json` under `exclusions`.
+- The analysis parameters, as written in `analysis.json`, with the fingerprint. One artifact blank, `artifact_blank_s`, is used for both loads and both days. It is at least as long as the longest blind time, at the higher load, on any electrode whose units are scored. Its starting value is 0.020 s, in place of the default 0.003 s. The 0.020 s is a margin, not a measured value. `bin_edges_s` starts at or after `artifact_blank_s`.
+
+**Open item.** Two things are not fixed in this version and are settled with the first host lab, on that lab's instrument, before that site is registered: how blind time is measured, and the final value of `artifact_blank_s`. The registered site plan records both, with a date.
 
 ## 6. Where the thresholds come from
 
@@ -77,6 +89,8 @@ These settings depend on the host lab and its instrument. They are added to this
 - The across-day correlation as a fraction of the within-session reliability (METHOD.md).
 - Every deviation from this plan.
 - The sensitivity result recomputed with the artifact blank doubled. A result that changes is reported as a possible effect of stimulation artifact.
+- The artifact-removal method and settings as used, and the blind time of each electrode that carries a scored unit, at each load, in each scored session.
+- Every scored session in which the blind time of an electrode that carries a scored unit was longer than `artifact_blank_s`. This is a deviation. The result is also reported with the blank raised to cover that blind time.
 
 ## 8. Out of scope
 

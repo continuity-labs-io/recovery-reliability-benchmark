@@ -195,7 +195,7 @@ The secondary PSTH measures read single histogram bins (or trailing bin subsets)
     E(t) = N(t) - b * n * (t - B)
     t_half_excess = smallest t with E(t) >= E(W) / 2
 
-Spikes in the first `B` seconds after the load (default 0.003 s) are not counted by any measure: stimulation artifact lands there. `bin_edges_s` must start at or after `B`. For an exponential recovery with time constant `tau`, `t_half_excess` estimates `B + tau * ln 2`.
+Spikes in the first `B` seconds after the load (default 0.003 s) are not counted by any measure: stimulation artifact lands there. `bin_edges_s` must start at or after `B`. For an exponential recovery with time constant `tau`, `t_half_excess` estimates `B + tau * ln 2`. The default is for spike times that carry no stimulation artifact; a stimulated recording declares `B` in `analysis.json` at least as long as the blind time of its artifact-removal method (docs/pass_rule.md, section 5).
 
 The response gate uses one number per trial, `d_i = post_i - ((W - B) / pre_stim_window_s) * pre_i`: the spikes of trial `i` in `[B, W)` minus its pre-stimulus count scaled to the same duration, so `sum(d) = E(W)`. When `E(W) <= min_excess_z * sqrt(n) * sd(d)` (sample standard deviation over the `n` trials; when `sd(d)` is zero, `E(W) <= 0`), `t_half_excess` is `NaN` with flag `no_excess`. A unit is held to its own trial-to-trial spread, so bursting or drift between trials does not pass as a response.
 
